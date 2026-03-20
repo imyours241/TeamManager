@@ -1,0 +1,178 @@
+import { appSchema, tableSchema } from '@nozbe/watermelondb';
+
+export default appSchema({
+  version: 1,
+  tables: [
+    tableSchema({
+      name: 'meetings',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'title', type: 'string' },
+        { name: 'content', type: 'string' },
+        { name: 'raw_transcript', type: 'string' },
+        { name: 'input_mode', type: 'string' },
+        { name: 'meeting_date', type: 'number', isIndexed: true },
+        { name: 'participants', type: 'string' },
+        { name: 'summary', type: 'string' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'meeting_tags',
+      columns: [
+        { name: 'meeting_id', type: 'string', isIndexed: true },
+        { name: 'tag_name', type: 'string', isIndexed: true },
+        { name: 'is_auto', type: 'boolean' },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'team_members',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'name', type: 'string' },
+        { name: 'position', type: 'string' },
+        { name: 'role', type: 'string' },
+        { name: 'department', type: 'string', isOptional: true },
+        { name: 'email', type: 'string', isOptional: true },
+        { name: 'phone', type: 'string', isOptional: true },
+        { name: 'join_date', type: 'number', isOptional: true },
+        { name: 'profile_note', type: 'string', isOptional: true },
+        { name: 'is_active', type: 'boolean' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'observation_categories',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'name', type: 'string' },
+        { name: 'description', type: 'string', isOptional: true },
+        { name: 'sort_order', type: 'number' },
+        { name: 'is_default', type: 'boolean' },
+        { name: 'is_active', type: 'boolean' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'observations',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'team_member_id', type: 'string', isIndexed: true },
+        { name: 'category_id', type: 'string', isIndexed: true },
+        { name: 'content', type: 'string' },
+        { name: 'rating', type: 'number', isOptional: true },
+        { name: 'observation_date', type: 'number', isIndexed: true },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'interviews',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'team_member_id', type: 'string', isIndexed: true },
+        { name: 'title', type: 'string' },
+        { name: 'content', type: 'string' },
+        { name: 'raw_transcript', type: 'string', isOptional: true },
+        { name: 'input_mode', type: 'string' },
+        { name: 'interview_date', type: 'number', isIndexed: true },
+        { name: 'duration_minutes', type: 'number', isOptional: true },
+        { name: 'key_points', type: 'string', isOptional: true },
+        { name: 'action_items', type: 'string', isOptional: true },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'coaching_templates',
+      columns: [
+        { name: 'user_id', type: 'string', isOptional: true },
+        { name: 'title', type: 'string' },
+        { name: 'category', type: 'string' },
+        { name: 'content', type: 'string' },
+        { name: 'is_system', type: 'boolean' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'coaching_guides',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'team_member_id', type: 'string', isIndexed: true },
+        { name: 'template_id', type: 'string', isOptional: true },
+        { name: 'title', type: 'string' },
+        { name: 'content', type: 'string' },
+        { name: 'source_data', type: 'string' },
+        { name: 'generation_mode', type: 'string' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'tasks',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'title', type: 'string' },
+        { name: 'description', type: 'string', isOptional: true },
+        { name: 'status', type: 'string', isIndexed: true },
+        { name: 'priority', type: 'string' },
+        { name: 'start_date', type: 'number', isOptional: true },
+        { name: 'due_date', type: 'number', isOptional: true, isIndexed: true },
+        { name: 'completed_date', type: 'number', isOptional: true },
+        { name: 'progress', type: 'number' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+
+    tableSchema({
+      name: 'subtasks',
+      columns: [
+        { name: 'user_id', type: 'string', isIndexed: true },
+        { name: 'task_id', type: 'string', isIndexed: true },
+        { name: 'team_member_id', type: 'string', isOptional: true, isIndexed: true },
+        { name: 'title', type: 'string' },
+        { name: 'description', type: 'string', isOptional: true },
+        { name: 'status', type: 'string' },
+        { name: 'start_date', type: 'number', isOptional: true },
+        { name: 'due_date', type: 'number', isOptional: true },
+        { name: 'completed_date', type: 'number', isOptional: true },
+        { name: 'sort_order', type: 'number' },
+        { name: 'is_synced', type: 'boolean' },
+        { name: 'synced_at', type: 'number', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+  ],
+});
